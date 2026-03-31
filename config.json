@@ -1,0 +1,30 @@
+{
+  "tasks": {
+    "generate_components": true,
+    "generate_marketing": true,
+    "create_pull_requests": true
+  },
+  "components": [
+    {
+      "description": "Product display component",
+      "name": "ProductCard"
+    },
+    {
+      "description": "Shopping cart component",
+      "name": "ShoppingCart"
+    },
+    {
+      "description": "Checkout page",
+      "name": "Checkout"
+    },
+    {
+      "description": "Header component",
+      "name": "AppHeader"
+    }
+  ],
+  "agent": {
+    "description": "AI-powered React component generator",
+    "name": "Super Waddle AI Agent",
+    "version": "1.0.0"
+  }
+}
