@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
- Super Waddle AI Agent
-Generuje React komponenty, dokumentaci a marketing content
-"""
-
 import os
 import json
 import logging
@@ -24,17 +19,15 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 class SuperWaddleAgent:
-    """AI Agent pro generování Super Waddle komponent"""
-    
     def __init__(self):
         try:
             api_key = os.getenv("OPENAI_API_KEY")
-            if not api_key or "YOUR_KEY" in api_key:
-                raise ValueError(" OPENAI_API_KEY not set! Edit .env")
+            if not api_key or "YOUR_KEY" in api_key or "proj-Zc" in api_key:
+                raise ValueError(" OPENAI_API_KEY not properly set in .env!")
             
             github_token = os.getenv("GITHUB_TOKEN")
-            if not github_token or "YOUR_TOKEN" in github_token:
-                raise ValueError(" GITHUB_TOKEN not set! Edit .env")
+            if not github_token or "YOUR_TOKEN" in github_token or "github_pat_" in github_token:
+                raise ValueError(" GITHUB_TOKEN not properly set in .env!")
             
             self.openai_client = OpenAI(api_key=api_key)
             self.github_client = Github(github_token)
