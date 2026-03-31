@@ -23,11 +23,11 @@ class SuperWaddleAgent:
         try:
             api_key = os.getenv("OPENAI_API_KEY")
             if not api_key or "YOUR_KEY" in api_key or "proj-Zc" in api_key:
-                raise ValueError(" OPENAI_API_KEY not properly set in .env!")
+                raise ValueError("❌ OPENAI_API_KEY not properly set in .env!")
             
             github_token = os.getenv("GITHUB_TOKEN")
             if not github_token or "YOUR_TOKEN" in github_token or "github_pat_" in github_token:
-                raise ValueError(" GITHUB_TOKEN not properly set in .env!")
+                raise ValueError("❌ GITHUB_TOKEN not properly set in .env!")
             
             self.openai_client = OpenAI(api_key=api_key)
             self.github_client = Github(github_token)
@@ -38,15 +38,15 @@ class SuperWaddleAgent:
             self.task_log: List[Dict] = []
             self.today = datetime.now().strftime("%Y-%m-%d")
             
-            logger.info(" Agent initialized")
+            logger.info("✅ Agent initialized")
             logger.info(f"   Repository: {self.repo.full_name}")
             
         except Exception as e:
-            logger.error(f" Init failed: {str(e)}")
+            logger.error(f"❌ Init failed: {str(e)}")
             raise
     
     def generate_component(self, component_name: str, description: str) -> Optional[str]:
-        logger.info(f" Generating: {component_name}")
+        logger.info(f"📝 Generating: {component_name}")
         
         prompt = f"""
 You are an expert React developer. Generate a professional React component.
@@ -85,11 +85,11 @@ Write ONLY code. No explanations.
                 "tokens": response.usage.total_tokens
             })
             
-            logger.info(f" {component_name} generated")
+            logger.info(f"✅ {component_name} generated")
             return component_code
             
         except Exception as e:
-            logger.error(f" Error: {str(e)}")
+            logger.error(f"❌ Error: {str(e)}")
             self.task_log.append({
                 "task": "generate_component",
                 "name": component_name,
@@ -100,7 +100,7 @@ Write ONLY code. No explanations.
             return None
     
     def push_to_github(self, file_path: str, content: str, message: str) -> Optional[str]:
-        logger.info(f" Pushing: {file_path}")
+        logger.info(f"📤 Pushing: {file_path}")
         
         try:
             branch_name = f"feature/{file_path.replace('/', '-').replace('.tsx', '')}"
@@ -125,7 +125,7 @@ Write ONLY code. No explanations.
             
             pr = self.repo.create_pull(
                 title=message,
-                body=f" AI Generated\nFile: {file_path}\nGenerated: {datetime.now().isoformat()}",
+                body=f"🤖 AI Generated\nFile: {file_path}\nGenerated: {datetime.now().isoformat()}",
                 head=branch_name,
                 base="main"
             )
@@ -144,7 +144,7 @@ Write ONLY code. No explanations.
             return pr_url
             
         except Exception as e:
-            logger.error(f" Push error: {str(e)}")
+            logger.error(f"❌ Push error: {str(e)}")
             self.task_log.append({
                 "task": "push_to_github",
                 "file": file_path,
@@ -155,7 +155,7 @@ Write ONLY code. No explanations.
             return None
     
     def generate_marketing_posts(self, count: int = 5) -> List[str]:
-        logger.info(f" Generating {count} marketing posts")
+        logger.info(f"📢 Generating {count} marketing posts")
         
         prompt = f"""
 Generate {count} unique Twitter/X posts for a React e-commerce template.
@@ -191,15 +191,15 @@ Format: JSON array
                 "timestamp": datetime.now().isoformat()
             })
             
-            logger.info(f" Generated {len(posts)} posts")
+            logger.info(f"✅ Generated {len(posts)} posts")
             return posts[:count]
             
         except Exception as e:
-            logger.error(f" Marketing error: {str(e)}")
+            logger.error(f"❌ Marketing error: {str(e)}")
             return []
     
     def generate_daily_report(self) -> Dict:
-        logger.info(" Generating report")
+        logger.info("📊 Generating report")
         
         completed = len([t for t in self.task_log if t["status"] == "success"])
         failed = len([t for t in self.task_log if t["status"] == "failed"])
@@ -216,12 +216,12 @@ Format: JSON array
             "status": "success" if failed == 0 else "partial"
         }
         
-        logger.info(f" Report: {completed} success, {failed} failed")
+        logger.info(f"✅ Report: {completed} success, {failed} failed")
         return report
     
     def run(self) -> Dict:
         logger.info("=" * 70)
-        logger.info(" STARTING AI AGENT WORKFLOW")
+        logger.info("🚀 STARTING AI AGENT WORKFLOW")
         logger.info("=" * 70)
         
         components = [
@@ -239,7 +239,7 @@ Format: JSON array
                 self.push_to_github(
                     f"src/components/{name}.tsx",
                     code,
-                    f" AI: Generate {name}"
+                    f"🤖 AI: Generate {name}"
                 )
         
         logger.info(f"\n[{len(components)+1}/{len(components)+2}] Marketing...")
@@ -250,7 +250,7 @@ Format: JSON array
             self.push_to_github(
                 "MARKETING_POSTS.md",
                 f"# Marketing Posts\n\n{posts_md}",
-                " AI: Marketing posts"
+                "🤖 AI: Marketing posts"
             )
         
         logger.info(f"\n[{len(components)+2}/{len(components)+2}] Report...")
@@ -261,7 +261,7 @@ Format: JSON array
             json.dump(report, f, indent=2)
         
         logger.info("\n" + "=" * 70)
-        logger.info(" AGENT WORKFLOW COMPLETED")
+        logger.info("✅ AGENT WORKFLOW COMPLETED")
         logger.info("=" * 70)
         
         return report
@@ -273,15 +273,15 @@ def main():
         report = agent.run()
         
         print("\n" + "=" * 70)
-        print(" FINAL REPORT")
+        print("📊 FINAL REPORT")
         print("=" * 70)
         print(json.dumps(report, indent=2))
         
-        logger.info(f"\n All done!")
-        logger.info(f" Check PRs: https://github.com/tvojehnizdo/super-waddle-generator/pulls")
+        logger.info(f"\n✅ All done!")
+        logger.info(f"📁 Check PRs: https://github.com/tvojehnizdo/super-waddle-generator/pulls")
         
     except Exception as e:
-        logger.error(f" Fatal: {str(e)}")
+        logger.error(f"❌ Fatal: {str(e)}")
         raise
 
 
